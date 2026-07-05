@@ -1,0 +1,4406 @@
+{
+  "version": "manufacturing-adventureworks-v1.0.0",
+  "shared_property_types": {
+    "ri.shprop.5ac1df4c-746d-4ee6-a601-dc8f3383dc94": {
+      "rid": "ri.shprop.5ac1df4c-746d-4ee6-a601-dc8f3383dc94",
+      "api_name": "id",
+      "display_name": "标识符",
+      "description": "稳定的业务标识符或主键值。",
+      "lifecycle_status": "ACTIVE",
+      "data_type": "DT_STRING",
+      "widget": {
+        "text": {
+          "multiline": false,
+          "placeholder": "请输入ID"
+        }
+      },
+      "validation": {
+        "rules": [
+          {
+            "error_message": "该字段为必填项。",
+            "not_null": {}
+          },
+          {
+            "error_message": "该字段长度不符合要求。",
+            "length": {
+              "min_length": 1,
+              "max_length": 128
+            }
+          }
+        ]
+      },
+      "compliance": {
+        "sensitivity": "INTERNAL",
+        "masking": "MASK_NONE"
+      }
+    },
+    "ri.shprop.5037e319-2cd4-44ef-8625-bd0f16a45ff6": {
+      "rid": "ri.shprop.5037e319-2cd4-44ef-8625-bd0f16a45ff6",
+      "api_name": "numeric_id",
+      "display_name": "数字标识符",
+      "description": "来自源系统的稳定整数主键值。",
+      "lifecycle_status": "ACTIVE",
+      "data_type": "DT_INTEGER",
+      "widget": {
+        "text": {
+          "multiline": false,
+          "placeholder": "请输入ID"
+        }
+      },
+      "validation": {
+        "rules": [
+          {
+            "error_message": "该字段为必填项。",
+            "not_null": {}
+          }
+        ]
+      },
+      "compliance": {
+        "sensitivity": "INTERNAL",
+        "masking": "MASK_NONE"
+      }
+    },
+    "ri.shprop.a363b7c7-6b48-46bf-99db-c81062e38585": {
+      "rid": "ri.shprop.a363b7c7-6b48-46bf-99db-c81062e38585",
+      "api_name": "name",
+      "display_name": "名称",
+      "description": "面向人的实体名称。",
+      "lifecycle_status": "ACTIVE",
+      "data_type": "DT_STRING",
+      "widget": {
+        "text": {
+          "multiline": false,
+          "placeholder": "请输入名称"
+        }
+      },
+      "validation": {
+        "rules": [
+          {
+            "error_message": "该字段为必填项。",
+            "not_null": {}
+          },
+          {
+            "error_message": "该字段长度不符合要求。",
+            "length": {
+              "min_length": 1,
+              "max_length": 255
+            }
+          }
+        ]
+      },
+      "compliance": {
+        "sensitivity": "INTERNAL",
+        "masking": "MASK_NONE"
+      }
+    },
+    "ri.shprop.e08bd874-7abc-410d-92de-4bc53a1792e3": {
+      "rid": "ri.shprop.e08bd874-7abc-410d-92de-4bc53a1792e3",
+      "api_name": "status",
+      "display_name": "状态",
+      "description": "实体的生命周期或流程状态。",
+      "lifecycle_status": "ACTIVE",
+      "data_type": "DT_STRING",
+      "widget": {
+        "status": {
+          "color_map": {
+            "new": "blue",
+            "open": "blue",
+            "planned": "purple",
+            "released": "cyan",
+            "in_progress": "orange",
+            "completed": "green",
+            "closed": "green",
+            "blocked": "red",
+            "cancelled": "gray"
+          }
+        }
+      },
+      "validation": {
+        "rules": [
+          {
+            "error_message": "该字段为必填项。",
+            "not_null": {}
+          },
+          {
+            "error_message": "状态必须是受支持的流程值。",
+            "enum_values": {
+              "allowed_values": [
+                {
+                  "value": "new",
+                  "display_name": "新建"
+                },
+                {
+                  "value": "open",
+                  "display_name": "打开"
+                },
+                {
+                  "value": "planned",
+                  "display_name": "已计划"
+                },
+                {
+                  "value": "released",
+                  "display_name": "已释放"
+                },
+                {
+                  "value": "in_progress",
+                  "display_name": "进行中"
+                },
+                {
+                  "value": "completed",
+                  "display_name": "已完成"
+                },
+                {
+                  "value": "closed",
+                  "display_name": "已关闭"
+                },
+                {
+                  "value": "blocked",
+                  "display_name": "已阻塞"
+                },
+                {
+                  "value": "cancelled",
+                  "display_name": "已取消"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "compliance": {
+        "sensitivity": "INTERNAL",
+        "masking": "MASK_NONE"
+      }
+    },
+    "ri.shprop.540615bf-c1eb-4a1b-9da7-9e11effe26d8": {
+      "rid": "ri.shprop.540615bf-c1eb-4a1b-9da7-9e11effe26d8",
+      "api_name": "created_at",
+      "display_name": "创建时间",
+      "description": "实体创建时间戳。",
+      "lifecycle_status": "ACTIVE",
+      "data_type": "DT_TIMESTAMP",
+      "widget": {
+        "date": {
+          "format": "yyyy-MM-dd HH:mm:ss",
+          "include_time": true
+        }
+      },
+      "validation": {
+        "rules": [
+          {
+            "error_message": "该字段为必填项。",
+            "not_null": {}
+          }
+        ]
+      },
+      "compliance": {
+        "sensitivity": "INTERNAL",
+        "masking": "MASK_NONE"
+      }
+    },
+    "ri.shprop.46fc8351-6f53-47a9-830f-855b2e05b939": {
+      "rid": "ri.shprop.46fc8351-6f53-47a9-830f-855b2e05b939",
+      "api_name": "updated_at",
+      "display_name": "更新时间",
+      "description": "实体最后更新时间戳。",
+      "lifecycle_status": "ACTIVE",
+      "data_type": "DT_TIMESTAMP",
+      "widget": {
+        "date": {
+          "format": "yyyy-MM-dd HH:mm:ss",
+          "include_time": true
+        }
+      },
+      "validation": {
+        "rules": []
+      },
+      "compliance": {
+        "sensitivity": "INTERNAL",
+        "masking": "MASK_NONE"
+      }
+    },
+    "ri.shprop.7b19b900-1e8e-4d46-844e-096cb98872ce": {
+      "rid": "ri.shprop.7b19b900-1e8e-4d46-844e-096cb98872ce",
+      "api_name": "quantity",
+      "display_name": "数量",
+      "description": "非负计数或数量。",
+      "lifecycle_status": "ACTIVE",
+      "data_type": "DT_DOUBLE",
+      "widget": {
+        "text": {
+          "multiline": false,
+          "placeholder": "0"
+        }
+      },
+      "validation": {
+        "rules": [
+          {
+            "error_message": "该字段必须为非负数。",
+            "range": {
+              "min": 0,
+              "min_inclusive": true,
+              "max_inclusive": true
+            }
+          }
+        ]
+      },
+      "compliance": {
+        "sensitivity": "INTERNAL",
+        "masking": "MASK_NONE"
+      }
+    },
+    "ri.shprop.68ee21c3-bc09-40d4-a232-b191376707a5": {
+      "rid": "ri.shprop.68ee21c3-bc09-40d4-a232-b191376707a5",
+      "api_name": "amount",
+      "display_name": "金额",
+      "description": "货币金额。",
+      "lifecycle_status": "ACTIVE",
+      "data_type": "DT_DOUBLE",
+      "widget": {
+        "text": {
+          "multiline": false,
+          "placeholder": "0.00"
+        }
+      },
+      "validation": {
+        "rules": [
+          {
+            "error_message": "该字段必须为非负数。",
+            "range": {
+              "min": 0,
+              "min_inclusive": true,
+              "max_inclusive": true
+            }
+          }
+        ]
+      },
+      "compliance": {
+        "sensitivity": "CONFIDENTIAL",
+        "masking": "MASK_NONE"
+      }
+    },
+    "ri.shprop.670e250c-54ae-4d22-b57c-ffe5594ca25c": {
+      "rid": "ri.shprop.670e250c-54ae-4d22-b57c-ffe5594ca25c",
+      "api_name": "due_date",
+      "display_name": "交期",
+      "description": "业务交期或要求完成日期。",
+      "lifecycle_status": "ACTIVE",
+      "data_type": "DT_TIMESTAMP",
+      "widget": {
+        "date": {
+          "format": "yyyy-MM-dd HH:mm:ss",
+          "include_time": true
+        }
+      },
+      "validation": {
+        "rules": []
+      },
+      "compliance": {
+        "sensitivity": "INTERNAL",
+        "masking": "MASK_NONE"
+      }
+    },
+    "ri.shprop.31eb4b88-2742-46af-8c81-97cc83f1cd97": {
+      "rid": "ri.shprop.31eb4b88-2742-46af-8c81-97cc83f1cd97",
+      "api_name": "priority",
+      "display_name": "优先级",
+      "description": "排程、维修、质量和生产动作使用的运营优先级。",
+      "lifecycle_status": "ACTIVE",
+      "data_type": "DT_STRING",
+      "widget": {
+        "status": {
+          "color_map": {
+            "low": "gray",
+            "normal": "blue",
+            "high": "orange",
+            "critical": "red"
+          }
+        }
+      },
+      "validation": {
+        "rules": [
+          {
+            "error_message": "优先级必须是低、普通、高或紧急。",
+            "enum_values": {
+              "allowed_values": [
+                {
+                  "value": "low",
+                  "display_name": "低"
+                },
+                {
+                  "value": "normal",
+                  "display_name": "普通"
+                },
+                {
+                  "value": "high",
+                  "display_name": "高"
+                },
+                {
+                  "value": "critical",
+                  "display_name": "紧急"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "compliance": {
+        "sensitivity": "INTERNAL",
+        "masking": "MASK_NONE"
+      }
+    },
+    "ri.shprop.7cf047ae-6e91-468f-8ed5-02964ec91c09": {
+      "rid": "ri.shprop.7cf047ae-6e91-468f-8ed5-02964ec91c09",
+      "api_name": "reason",
+      "display_name": "原因",
+      "description": "决策、异常或业务原因文本。",
+      "lifecycle_status": "ACTIVE",
+      "data_type": "DT_STRING",
+      "widget": {
+        "text": {
+          "multiline": true,
+          "placeholder": "请输入原因"
+        }
+      },
+      "validation": {
+        "rules": [
+          {
+            "error_message": "该字段长度不符合要求。",
+            "length": {
+              "max_length": 2000
+            }
+          }
+        ]
+      },
+      "compliance": {
+        "sensitivity": "INTERNAL",
+        "masking": "MASK_NONE"
+      }
+    },
+    "ri.shprop.a2c6e79d-c974-45d9-beae-3f7044604a19": {
+      "rid": "ri.shprop.a2c6e79d-c974-45d9-beae-3f7044604a19",
+      "api_name": "external_reference",
+      "display_name": "外部引用",
+      "description": "源系统行或单据的引用。",
+      "lifecycle_status": "ACTIVE",
+      "data_type": "DT_STRING",
+      "widget": {
+        "text": {
+          "multiline": false,
+          "placeholder": "源系统:表:主键"
+        }
+      },
+      "validation": {
+        "rules": [
+          {
+            "error_message": "该字段长度不符合要求。",
+            "length": {
+              "max_length": 255
+            }
+          }
+        ]
+      },
+      "compliance": {
+        "sensitivity": "INTERNAL",
+        "masking": "MASK_NONE"
+      }
+    }
+  },
+  "interface_types": {
+    "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16": {
+      "rid": "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16",
+      "api_name": "business_object",
+      "display_name": "业务对象",
+      "description": "可被寻址的业务实体接口。",
+      "lifecycle_status": "ACTIVE",
+      "category": "OBJECT_INTERFACE",
+      "extends_interface_type_rids": [],
+      "required_shared_property_type_rids": [],
+      "link_requirements": []
+    },
+    "ri.iface.ac308ebf-e455-4983-bb57-b14d309ee3e8": {
+      "rid": "ri.iface.ac308ebf-e455-4983-bb57-b14d309ee3e8",
+      "api_name": "status_tracked",
+      "display_name": "状态跟踪对象",
+      "description": "具备运营状态的对象接口。",
+      "lifecycle_status": "ACTIVE",
+      "category": "OBJECT_INTERFACE",
+      "extends_interface_type_rids": [],
+      "required_shared_property_type_rids": [
+        "ri.shprop.e08bd874-7abc-410d-92de-4bc53a1792e3"
+      ],
+      "link_requirements": []
+    },
+    "ri.iface.3e7fc16d-64fb-4648-bba6-d0abf9e53a78": {
+      "rid": "ri.iface.3e7fc16d-64fb-4648-bba6-d0abf9e53a78",
+      "api_name": "schedulable_work",
+      "display_name": "可排程工作",
+      "description": "可以放入 APS/生产排程的工作对象接口。",
+      "lifecycle_status": "ACTIVE",
+      "category": "OBJECT_INTERFACE",
+      "extends_interface_type_rids": [],
+      "required_shared_property_type_rids": [
+        "ri.shprop.670e250c-54ae-4d22-b57c-ffe5594ca25c"
+      ],
+      "link_requirements": []
+    },
+    "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f": {
+      "rid": "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f",
+      "api_name": "fact_link",
+      "display_name": "事实关系",
+      "description": "可审计的事实关系接口。",
+      "lifecycle_status": "ACTIVE",
+      "category": "LINK_INTERFACE",
+      "extends_interface_type_rids": [],
+      "required_shared_property_type_rids": [],
+      "object_constraint": {
+        "source_object": {
+          "reference_type": "EXPLICIT_INTERFACE",
+          "interface_type_rid": "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16"
+        },
+        "target_object": {
+          "reference_type": "EXPLICIT_INTERFACE",
+          "interface_type_rid": "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16"
+        }
+      }
+    }
+  },
+  "object_types": {
+    "ri.obj.cb5952dd-d3dc-4bed-83e6-9251eba58e8d": {
+      "rid": "ri.obj.cb5952dd-d3dc-4bed-83e6-9251eba58e8d",
+      "api_name": "customer",
+      "display_name": "客户",
+      "description": "下达销售订单的客户账户或个人。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "customer_id": {
+          "rid": "ri.prop.d17c9fa9-5e4a-4663-95af-19de6cdbd7b1",
+          "api_name": "customer_id",
+          "display_name": "客户ID",
+          "description": "客户ID，来源字段 CustomerID。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5037e319-2cd4-44ef-8625-bd0f16a45ff6",
+          "physical_column": "CustomerID",
+          "widget": {
+            "text": {
+              "multiline": false,
+              "placeholder": "请输入客户ID"
+            }
+          },
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "account_number": {
+          "rid": "ri.prop.a12ed6b4-03d3-47fd-8b14-edb3dcef0316",
+          "api_name": "account_number",
+          "display_name": "账户编号",
+          "description": "账户编号，来源字段 AccountNumber。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "physical_column": "AccountNumber",
+          "widget": {
+            "text": {
+              "multiline": false,
+              "placeholder": "AW00000000"
+            }
+          },
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "CONFIDENTIAL",
+            "masking": "SHOW_LAST_4"
+          }
+        },
+        "territory_id": {
+          "rid": "ri.prop.c8f229ad-c437-4eb7-9e86-d82954ef6175",
+          "api_name": "territory_id",
+          "display_name": "销售区域ID",
+          "description": "销售区域ID，来源字段 TerritoryID。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "physical_column": "TerritoryID",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.d17c9fa9-5e4a-4663-95af-19de6cdbd7b1"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Sales.Customer",
+        "writeback_enabled": false
+      }
+    },
+    "ri.obj.9aa61179-5ab3-4acd-9338-371a51e060e4": {
+      "rid": "ri.obj.9aa61179-5ab3-4acd-9338-371a51e060e4",
+      "api_name": "sales_order",
+      "display_name": "销售订单",
+      "description": "来自客户的需求单据，对应 AdventureWorks 销售订单头。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "sales_order_id": {
+          "rid": "ri.prop.56f67600-ea7c-4425-8368-8d82c86b7d5a",
+          "api_name": "sales_order_id",
+          "display_name": "销售订单ID",
+          "description": "销售订单ID，来源字段 SalesOrderID。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5037e319-2cd4-44ef-8625-bd0f16a45ff6",
+          "physical_column": "SalesOrderID",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "order_date": {
+          "rid": "ri.prop.f5a63d9f-90c8-497d-8f03-c16cec71ddd1",
+          "api_name": "order_date",
+          "display_name": "订单日期",
+          "description": "订单日期，来源字段 OrderDate。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "physical_column": "OrderDate",
+          "widget": {
+            "date": {
+              "format": "yyyy-MM-dd HH:mm:ss",
+              "include_time": true
+            }
+          },
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "due_date": {
+          "rid": "ri.prop.4556fa2d-90d2-491d-9130-f9be2f85a9a0",
+          "api_name": "due_date",
+          "display_name": "交期",
+          "description": "交期，来源字段 DueDate。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "inherit_from_shared_property_type_rid": "ri.shprop.670e250c-54ae-4d22-b57c-ffe5594ca25c",
+          "physical_column": "DueDate",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "status": {
+          "rid": "ri.prop.9c7908ea-5a47-4c6c-89fb-b7070444f7c9",
+          "api_name": "status",
+          "display_name": "状态",
+          "description": "状态，来源字段 Status。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.e08bd874-7abc-410d-92de-4bc53a1792e3",
+          "physical_column": "Status",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "total_due": {
+          "rid": "ri.prop.edc79fdd-61b4-414a-b19e-9718e049ceea",
+          "api_name": "total_due",
+          "display_name": "应付总额",
+          "description": "应付总额，来源字段 TotalDue。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "inherit_from_shared_property_type_rid": "ri.shprop.68ee21c3-bc09-40d4-a232-b191376707a5",
+          "physical_column": "TotalDue",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须为非负数。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": true,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "CONFIDENTIAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16",
+        "ri.iface.ac308ebf-e455-4983-bb57-b14d309ee3e8",
+        "ri.iface.3e7fc16d-64fb-4648-bba6-d0abf9e53a78"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.56f67600-ea7c-4425-8368-8d82c86b7d5a"
+      ],
+      "validation": {
+        "rules": [
+          {
+            "error_message": "交期不能早于订单日期。",
+            "cross_property": {
+              "expression": "{due_date} >= {order_date}"
+            }
+          }
+        ]
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Sales.SalesOrderHeader",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.sales_order_edit_log"
+      }
+    },
+    "ri.obj.32fe06b6-8864-40e1-8a36-51c2bad7d35f": {
+      "rid": "ri.obj.32fe06b6-8864-40e1-8a36-51c2bad7d35f",
+      "api_name": "sales_order_line",
+      "display_name": "销售订单明细",
+      "description": "销售订单中针对某个产品的需求明细。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "sales_order_detail_id": {
+          "rid": "ri.prop.fb3f0036-23b0-4620-99ef-dd8788cd851a",
+          "api_name": "sales_order_detail_id",
+          "display_name": "销售订单明细ID",
+          "description": "销售订单明细ID，来源字段 SalesOrderDetailID。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5037e319-2cd4-44ef-8625-bd0f16a45ff6",
+          "physical_column": "SalesOrderDetailID",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "order_qty": {
+          "rid": "ri.prop.55b275f7-0c30-4244-abe4-cf568d467b9e",
+          "api_name": "order_qty",
+          "display_name": "订单数量",
+          "description": "订单数量，来源字段 OrderQty。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "inherit_from_shared_property_type_rid": "ri.shprop.7b19b900-1e8e-4d46-844e-096cb98872ce",
+          "physical_column": "OrderQty",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须大于 0。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": false,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "unit_price": {
+          "rid": "ri.prop.92613d2b-28f9-4e8f-a874-c297dd50c95e",
+          "api_name": "unit_price",
+          "display_name": "单价",
+          "description": "单价，来源字段 UnitPrice。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "inherit_from_shared_property_type_rid": "ri.shprop.68ee21c3-bc09-40d4-a232-b191376707a5",
+          "physical_column": "UnitPrice",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须为非负数。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": true,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "CONFIDENTIAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.fb3f0036-23b0-4620-99ef-dd8788cd851a"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Sales.SalesOrderDetail",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.sales_order_line_edit_log"
+      }
+    },
+    "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e": {
+      "rid": "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e",
+      "api_name": "product",
+      "display_name": "产品",
+      "description": "可销售、可采购或可制造的产品。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "product_id": {
+          "rid": "ri.prop.38806d9d-04bb-4efc-874e-6a50fbc953d7",
+          "api_name": "product_id",
+          "display_name": "产品ID",
+          "description": "产品ID，来源字段 ProductID。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5037e319-2cd4-44ef-8625-bd0f16a45ff6",
+          "physical_column": "ProductID",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "name": {
+          "rid": "ri.prop.b8881c83-8e3c-43c4-b291-fbc24304032c",
+          "api_name": "name",
+          "display_name": "名称",
+          "description": "名称，来源字段 Name。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.a363b7c7-6b48-46bf-99db-c81062e38585",
+          "physical_column": "Name",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "product_number": {
+          "rid": "ri.prop.340f1633-3910-4e1e-9eaf-2a968af00c5c",
+          "api_name": "product_number",
+          "display_name": "产品编号",
+          "description": "产品编号，来源字段 ProductNumber。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "physical_column": "ProductNumber",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "make_flag": {
+          "rid": "ri.prop.e2862213-66f3-4b7a-b569-76912dc5d1c7",
+          "api_name": "make_flag",
+          "display_name": "自制标记",
+          "description": "自制标记，来源字段 MakeFlag。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_BOOLEAN",
+          "physical_column": "MakeFlag",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "finished_goods_flag": {
+          "rid": "ri.prop.f3038e04-cc0b-46a9-973c-2919dfcbd460",
+          "api_name": "finished_goods_flag",
+          "display_name": "成品标记",
+          "description": "成品标记，来源字段 FinishedGoodsFlag。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_BOOLEAN",
+          "physical_column": "FinishedGoodsFlag",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.38806d9d-04bb-4efc-874e-6a50fbc953d7"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Production.Product",
+        "writeback_enabled": false
+      }
+    },
+    "ri.obj.56700d8e-7995-4dad-a911-ba0d1d5cf67d": {
+      "rid": "ri.obj.56700d8e-7995-4dad-a911-ba0d1d5cf67d",
+      "api_name": "vendor",
+      "display_name": "供应商",
+      "description": "提供产品或物料的供应商业务实体。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "business_entity_id": {
+          "rid": "ri.prop.ec15b1e0-1c81-456d-8303-08336086182f",
+          "api_name": "business_entity_id",
+          "display_name": "业务实体ID",
+          "description": "业务实体ID，来源字段 BusinessEntityID。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5037e319-2cd4-44ef-8625-bd0f16a45ff6",
+          "physical_column": "BusinessEntityID",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "name": {
+          "rid": "ri.prop.e32b7f79-67af-46c9-9808-b441fbdf10f6",
+          "api_name": "name",
+          "display_name": "名称",
+          "description": "名称，来源字段 Name。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.a363b7c7-6b48-46bf-99db-c81062e38585",
+          "physical_column": "Name",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "credit_rating": {
+          "rid": "ri.prop.4fbd0cc6-4b3f-4519-ada3-d5e1e39662e4",
+          "api_name": "credit_rating",
+          "display_name": "信用评级",
+          "description": "信用评级，来源字段 CreditRating。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "physical_column": "CreditRating",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须在 1 到 5 之间。",
+                "range": {
+                  "min": 1,
+                  "max": 5,
+                  "min_inclusive": true,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "CONFIDENTIAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "preferred_vendor_status": {
+          "rid": "ri.prop.63986ba9-f14d-4a41-bc2d-733490a9b07e",
+          "api_name": "preferred_vendor_status",
+          "display_name": "首选供应商标记",
+          "description": "首选供应商标记，来源字段 PreferredVendorStatus。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_BOOLEAN",
+          "physical_column": "PreferredVendorStatus",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.ec15b1e0-1c81-456d-8303-08336086182f"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Purchasing.Vendor",
+        "writeback_enabled": false
+      }
+    },
+    "ri.obj.3a1265df-7767-4cef-ae86-d74043c34aa6": {
+      "rid": "ri.obj.3a1265df-7767-4cef-ae86-d74043c34aa6",
+      "api_name": "purchase_order",
+      "display_name": "采购订单",
+      "description": "向供应商下达的采购单据。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "purchase_order_id": {
+          "rid": "ri.prop.772de6f7-e6f6-4b26-b9dc-b3e268b0fca9",
+          "api_name": "purchase_order_id",
+          "display_name": "采购订单ID",
+          "description": "采购订单ID，来源字段 PurchaseOrderID。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5037e319-2cd4-44ef-8625-bd0f16a45ff6",
+          "physical_column": "PurchaseOrderID",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "order_date": {
+          "rid": "ri.prop.52a5cad9-127c-4ba6-8553-ee2ff46e2741",
+          "api_name": "order_date",
+          "display_name": "订单日期",
+          "description": "订单日期，来源字段 OrderDate。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "physical_column": "OrderDate",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "status": {
+          "rid": "ri.prop.8179a85b-392c-4ec0-8ff2-5714a117f70a",
+          "api_name": "status",
+          "display_name": "状态",
+          "description": "状态，来源字段 Status。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.e08bd874-7abc-410d-92de-4bc53a1792e3",
+          "physical_column": "Status",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "total_due": {
+          "rid": "ri.prop.8d3faaf6-176d-423c-bf0d-1aaa47ac9d35",
+          "api_name": "total_due",
+          "display_name": "应付总额",
+          "description": "应付总额，来源字段 TotalDue。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "inherit_from_shared_property_type_rid": "ri.shprop.68ee21c3-bc09-40d4-a232-b191376707a5",
+          "physical_column": "TotalDue",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须为非负数。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": true,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "CONFIDENTIAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16",
+        "ri.iface.ac308ebf-e455-4983-bb57-b14d309ee3e8"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.772de6f7-e6f6-4b26-b9dc-b3e268b0fca9"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Purchasing.PurchaseOrderHeader",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.purchase_order_edit_log"
+      }
+    },
+    "ri.obj.236ef11e-4e70-43ac-adbb-14c2bd29148e": {
+      "rid": "ri.obj.236ef11e-4e70-43ac-adbb-14c2bd29148e",
+      "api_name": "work_order",
+      "display_name": "生产工单",
+      "description": "用于组织制造执行的生产工单。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "work_order_id": {
+          "rid": "ri.prop.002e0d9b-7804-48e8-b89e-38ef54dcba08",
+          "api_name": "work_order_id",
+          "display_name": "生产工单ID",
+          "description": "生产工单ID，来源字段 WorkOrderID。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5037e319-2cd4-44ef-8625-bd0f16a45ff6",
+          "physical_column": "WorkOrderID",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "order_qty": {
+          "rid": "ri.prop.437fbf47-ab91-4cd3-84c5-2b5052a9d88d",
+          "api_name": "order_qty",
+          "display_name": "订单数量",
+          "description": "订单数量，来源字段 OrderQty。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "inherit_from_shared_property_type_rid": "ri.shprop.7b19b900-1e8e-4d46-844e-096cb98872ce",
+          "physical_column": "OrderQty",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须大于 0。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": false,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "start_date": {
+          "rid": "ri.prop.4da4a94a-d156-43f7-8fc3-0c8ed384b2b1",
+          "api_name": "start_date",
+          "display_name": "开始日期",
+          "description": "开始日期，来源字段 StartDate。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "physical_column": "StartDate",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "due_date": {
+          "rid": "ri.prop.d38f8828-13f1-4d88-9080-c053b7fe567f",
+          "api_name": "due_date",
+          "display_name": "交期",
+          "description": "交期，来源字段 DueDate。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "inherit_from_shared_property_type_rid": "ri.shprop.670e250c-54ae-4d22-b57c-ffe5594ca25c",
+          "physical_column": "DueDate",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16",
+        "ri.iface.3e7fc16d-64fb-4648-bba6-d0abf9e53a78"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.002e0d9b-7804-48e8-b89e-38ef54dcba08"
+      ],
+      "validation": {
+        "rules": [
+          {
+            "error_message": "该字段不满足校验规则。",
+            "cross_property": {
+              "expression": "{due_date} >= {start_date}"
+            }
+          }
+        ]
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Production.WorkOrder",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.work_order_edit_log"
+      }
+    },
+    "ri.obj.ee4a15c0-c5c8-4f4f-8b0b-77af0ceba6cf": {
+      "rid": "ri.obj.ee4a15c0-c5c8-4f4f-8b0b-77af0ceba6cf",
+      "api_name": "operation",
+      "display_name": "工序",
+      "description": "生产工单中的可执行工序。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "operation_key": {
+          "rid": "ri.prop.05688e43-ea35-418c-bb8b-99c1b843f462",
+          "api_name": "operation_key",
+          "display_name": "工序键",
+          "description": "工序键，由表达式 concat({work_order_id}, ':', {product_id}, ':', {operation_sequence}) 计算得到。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "virtual_expression": "concat({work_order_id}, ':', {product_id}, ':', {operation_sequence})",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "operation_sequence": {
+          "rid": "ri.prop.f5340deb-606f-4c83-9124-4c5045cdce7b",
+          "api_name": "operation_sequence",
+          "display_name": "工序顺序",
+          "description": "工序顺序，来源字段 OperationSequence。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "physical_column": "OperationSequence",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "actual_start_date": {
+          "rid": "ri.prop.20506246-a06b-4c0b-ac27-eeeefe788582",
+          "api_name": "actual_start_date",
+          "display_name": "实际开始时间",
+          "description": "实际开始时间，来源字段 ActualStartDate。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "physical_column": "ActualStartDate",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "actual_end_date": {
+          "rid": "ri.prop.cf6f41d3-ed93-4ab7-b5b1-476812525616",
+          "api_name": "actual_end_date",
+          "display_name": "实际结束时间",
+          "description": "实际结束时间，来源字段 ActualEndDate。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "physical_column": "ActualEndDate",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "status": {
+          "rid": "ri.prop.7f4844e5-aec0-43ce-aa9c-a48beff66f43",
+          "api_name": "status",
+          "display_name": "状态",
+          "description": "状态，由表达式 case when {actual_end_date} is not null then 'completed' when {actual_start_date} is not null then 'in_progress' else 'planned' end 计算得到。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.e08bd874-7abc-410d-92de-4bc53a1792e3",
+          "virtual_expression": "case when {actual_end_date} is not null then 'completed' when {actual_start_date} is not null then 'in_progress' else 'planned' end",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16",
+        "ri.iface.ac308ebf-e455-4983-bb57-b14d309ee3e8"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.05688e43-ea35-418c-bb8b-99c1b843f462"
+      ],
+      "validation": {
+        "rules": [
+          {
+            "error_message": "该字段不满足校验规则。",
+            "cross_property": {
+              "expression": "{actual_end_date} >= {actual_start_date}"
+            }
+          }
+        ]
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Production.WorkOrderRouting",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.operation_log"
+      }
+    },
+    "ri.obj.d2bc975b-2159-441b-ac7d-4610c165dcc6": {
+      "rid": "ri.obj.d2bc975b-2159-441b-ac7d-4610c165dcc6",
+      "api_name": "machine",
+      "display_name": "设备",
+      "description": "承载生产或维修活动的设备资源。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "machine_id": {
+          "rid": "ri.prop.f6feb784-508c-4ece-8a30-165522e098a6",
+          "api_name": "machine_id",
+          "display_name": "设备ID",
+          "description": "设备ID，来源字段 machine_id。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5ac1df4c-746d-4ee6-a601-dc8f3383dc94",
+          "physical_column": "machine_id",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "name": {
+          "rid": "ri.prop.91a08d8e-2b86-45cc-8cd6-44fc5236f446",
+          "api_name": "name",
+          "display_name": "名称",
+          "description": "名称，来源字段 name。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.a363b7c7-6b48-46bf-99db-c81062e38585",
+          "physical_column": "name",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "status": {
+          "rid": "ri.prop.48898ab4-e25e-4e36-a858-ba25fe3268e5",
+          "api_name": "status",
+          "display_name": "状态",
+          "description": "状态，来源字段 status。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.e08bd874-7abc-410d-92de-4bc53a1792e3",
+          "physical_column": "status",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16",
+        "ri.iface.ac308ebf-e455-4983-bb57-b14d309ee3e8"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.f6feb784-508c-4ece-8a30-165522e098a6"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.machine",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.machine"
+      }
+    },
+    "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5": {
+      "rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5",
+      "api_name": "employee",
+      "display_name": "员工",
+      "description": "执行、创建或负责业务动作的企业员工。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "employee_id": {
+          "rid": "ri.prop.1a18ffb0-56ed-4c8b-af1d-e14db975ed8b",
+          "api_name": "employee_id",
+          "display_name": "员工ID",
+          "description": "员工ID，来源字段 BusinessEntityID。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5037e319-2cd4-44ef-8625-bd0f16a45ff6",
+          "physical_column": "BusinessEntityID",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "job_title": {
+          "rid": "ri.prop.f11bfc73-b4ab-46cf-a725-818bca0c6ffc",
+          "api_name": "job_title",
+          "display_name": "岗位名称",
+          "description": "岗位名称，来源字段 JobTitle。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "physical_column": "JobTitle",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "organization_level": {
+          "rid": "ri.prop.93efcf3b-3529-4d2e-9b74-a57c8027bebe",
+          "api_name": "organization_level",
+          "display_name": "组织层级",
+          "description": "组织层级，来源字段 OrganizationLevel。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "physical_column": "OrganizationLevel",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "hire_date": {
+          "rid": "ri.prop.40ec0b25-65c4-479b-8502-c9f94f6a4980",
+          "api_name": "hire_date",
+          "display_name": "入职日期",
+          "description": "入职日期，来源字段 HireDate。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DATE",
+          "physical_column": "HireDate",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "current_flag": {
+          "rid": "ri.prop.cade36c0-fcbc-460b-89f8-a6f9b7b18266",
+          "api_name": "current_flag",
+          "display_name": "在职标记",
+          "description": "在职标记，来源字段 CurrentFlag。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_BOOLEAN",
+          "physical_column": "CurrentFlag",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.1a18ffb0-56ed-4c8b-af1d-e14db975ed8b"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "HumanResources.Employee",
+        "writeback_enabled": false
+      }
+    },
+    "ri.obj.497d7205-8d6d-480a-82da-f33be3e7a4bf": {
+      "rid": "ri.obj.497d7205-8d6d-480a-82da-f33be3e7a4bf",
+      "api_name": "location",
+      "display_name": "库位",
+      "description": "库存、工序或设备所在的仓储/生产位置。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "location_id": {
+          "rid": "ri.prop.32a731e8-7a50-4851-81f9-d6209c82f08b",
+          "api_name": "location_id",
+          "display_name": "库位ID",
+          "description": "库位ID，来源字段 LocationID。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5037e319-2cd4-44ef-8625-bd0f16a45ff6",
+          "physical_column": "LocationID",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "name": {
+          "rid": "ri.prop.ab7babb0-e0d3-410b-9c3b-79471ed371ff",
+          "api_name": "name",
+          "display_name": "名称",
+          "description": "名称，来源字段 Name。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.a363b7c7-6b48-46bf-99db-c81062e38585",
+          "physical_column": "Name",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "cost_rate": {
+          "rid": "ri.prop.a4d6c457-fafe-43d8-8416-6b8cf4ff9784",
+          "api_name": "cost_rate",
+          "display_name": "成本费率",
+          "description": "成本费率，来源字段 CostRate。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "physical_column": "CostRate",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须为非负数。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": true,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "CONFIDENTIAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "availability": {
+          "rid": "ri.prop.3c35cbbe-761b-4606-a2d5-ca42f1097b6a",
+          "api_name": "availability",
+          "display_name": "可用产能",
+          "description": "可用产能，来源字段 Availability。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "physical_column": "Availability",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须为非负数。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": true,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.32a731e8-7a50-4851-81f9-d6209c82f08b"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Production.Location",
+        "writeback_enabled": false
+      }
+    },
+    "ri.obj.92d3b6d3-2105-4cc5-b3d8-b298447b0833": {
+      "rid": "ri.obj.92d3b6d3-2105-4cc5-b3d8-b298447b0833",
+      "api_name": "production_schedule",
+      "display_name": "生产排程",
+      "description": "用于安排工序时间和资源的生产排程。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "schedule_id": {
+          "rid": "ri.prop.8a2c3aa2-bb67-4148-8de3-2db33ea8ea72",
+          "api_name": "schedule_id",
+          "display_name": "排程ID",
+          "description": "排程ID，来源字段 schedule_id。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5ac1df4c-746d-4ee6-a601-dc8f3383dc94",
+          "physical_column": "schedule_id",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "name": {
+          "rid": "ri.prop.64e65104-7929-4e9f-b771-c27c8e794714",
+          "api_name": "name",
+          "display_name": "名称",
+          "description": "名称，来源字段 name。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.a363b7c7-6b48-46bf-99db-c81062e38585",
+          "physical_column": "name",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "status": {
+          "rid": "ri.prop.023f90d3-373b-4d6e-a95f-5db3afd91cad",
+          "api_name": "status",
+          "display_name": "状态",
+          "description": "状态，来源字段 status。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.e08bd874-7abc-410d-92de-4bc53a1792e3",
+          "physical_column": "status",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "created_at": {
+          "rid": "ri.prop.0ee049d2-09c0-4b7e-8665-db046853b700",
+          "api_name": "created_at",
+          "display_name": "创建时间",
+          "description": "创建时间，来源字段 created_at。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "inherit_from_shared_property_type_rid": "ri.shprop.540615bf-c1eb-4a1b-9da7-9e11effe26d8",
+          "physical_column": "created_at",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16",
+        "ri.iface.ac308ebf-e455-4983-bb57-b14d309ee3e8"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.8a2c3aa2-bb67-4148-8de3-2db33ea8ea72"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.production_schedule",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.production_schedule"
+      }
+    },
+    "ri.obj.f194e0be-0f5f-4666-9c96-16b25a4921f1": {
+      "rid": "ri.obj.f194e0be-0f5f-4666-9c96-16b25a4921f1",
+      "api_name": "purchase_order_line",
+      "display_name": "采购订单明细",
+      "description": "采购订单中针对某个产品的采购明细。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "purchase_order_detail_id": {
+          "rid": "ri.prop.1c996562-2521-4520-a933-bf9f6c7b667f",
+          "api_name": "purchase_order_detail_id",
+          "display_name": "采购订单明细ID",
+          "description": "采购订单明细ID，来源字段 PurchaseOrderDetailID。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5037e319-2cd4-44ef-8625-bd0f16a45ff6",
+          "physical_column": "PurchaseOrderDetailID",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "order_qty": {
+          "rid": "ri.prop.bdaf163c-7f5a-4c89-96d6-74c7d70b2c85",
+          "api_name": "order_qty",
+          "display_name": "订单数量",
+          "description": "订单数量，来源字段 OrderQty。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "inherit_from_shared_property_type_rid": "ri.shprop.7b19b900-1e8e-4d46-844e-096cb98872ce",
+          "physical_column": "OrderQty",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须大于 0。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": false,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "received_qty": {
+          "rid": "ri.prop.dd18eb5f-8a63-4de9-ba43-c58f825f5c89",
+          "api_name": "received_qty",
+          "display_name": "接收数量",
+          "description": "接收数量，来源字段 ReceivedQty。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "inherit_from_shared_property_type_rid": "ri.shprop.7b19b900-1e8e-4d46-844e-096cb98872ce",
+          "physical_column": "ReceivedQty",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须为非负数。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": true,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "rejected_qty": {
+          "rid": "ri.prop.ede0c7ca-33bf-44af-b181-680be9b17917",
+          "api_name": "rejected_qty",
+          "display_name": "拒收数量",
+          "description": "拒收数量，来源字段 RejectedQty。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "inherit_from_shared_property_type_rid": "ri.shprop.7b19b900-1e8e-4d46-844e-096cb98872ce",
+          "physical_column": "RejectedQty",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须为非负数。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": true,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "unit_price": {
+          "rid": "ri.prop.92fe5bc9-95e8-4d5b-9fb7-461f7e13630d",
+          "api_name": "unit_price",
+          "display_name": "单价",
+          "description": "单价，来源字段 UnitPrice。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "inherit_from_shared_property_type_rid": "ri.shprop.68ee21c3-bc09-40d4-a232-b191376707a5",
+          "physical_column": "UnitPrice",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须为非负数。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": true,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "CONFIDENTIAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "due_date": {
+          "rid": "ri.prop.9e76981b-cb91-4c03-8c7c-d2587a3c91d0",
+          "api_name": "due_date",
+          "display_name": "交期",
+          "description": "交期，来源字段 DueDate。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "inherit_from_shared_property_type_rid": "ri.shprop.670e250c-54ae-4d22-b57c-ffe5594ca25c",
+          "physical_column": "DueDate",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.1c996562-2521-4520-a933-bf9f6c7b667f"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Purchasing.PurchaseOrderDetail",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.purchase_order_line_edit_log"
+      }
+    },
+    "ri.obj.60c840e0-015b-43db-828e-be4be851abc5": {
+      "rid": "ri.obj.60c840e0-015b-43db-828e-be4be851abc5",
+      "api_name": "bom_component",
+      "display_name": "BOM组件",
+      "description": "装配产品所需的 BOM 组件及用量。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "bom_component_id": {
+          "rid": "ri.prop.466eb726-d4aa-4876-974c-1ac62b137fe5",
+          "api_name": "bom_component_id",
+          "display_name": "BOM组件ID",
+          "description": "BOM组件ID，来源字段 BillOfMaterialsID。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5037e319-2cd4-44ef-8625-bd0f16a45ff6",
+          "physical_column": "BillOfMaterialsID",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "bom_level": {
+          "rid": "ri.prop.e83749b7-783e-4cac-a079-4047d3fbfee7",
+          "api_name": "bom_level",
+          "display_name": "BOM层级",
+          "description": "BOM层级，来源字段 BOMLevel。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "physical_column": "BOMLevel",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "per_assembly_qty": {
+          "rid": "ri.prop.8bfd6197-c0a7-4e82-a544-522d3a5be71d",
+          "api_name": "per_assembly_qty",
+          "display_name": "单件用量",
+          "description": "单件用量，来源字段 PerAssemblyQty。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "inherit_from_shared_property_type_rid": "ri.shprop.7b19b900-1e8e-4d46-844e-096cb98872ce",
+          "physical_column": "PerAssemblyQty",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须大于 0。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": false,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.466eb726-d4aa-4876-974c-1ac62b137fe5"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Production.BillOfMaterials",
+        "writeback_enabled": false
+      }
+    },
+    "ri.obj.7496b500-efad-4d83-8a8e-923c9a29abcb": {
+      "rid": "ri.obj.7496b500-efad-4d83-8a8e-923c9a29abcb",
+      "api_name": "maintenance_work_order",
+      "display_name": "维修工单",
+      "description": "针对设备维修或保养的维护工单。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "maintenance_work_order_id": {
+          "rid": "ri.prop.ff8a0fb0-4aa2-464a-aadb-10bc5e4d6de5",
+          "api_name": "maintenance_work_order_id",
+          "display_name": "维修工单ID",
+          "description": "维修工单ID，来源字段 maintenance_work_order_id。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5ac1df4c-746d-4ee6-a601-dc8f3383dc94",
+          "physical_column": "maintenance_work_order_id",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "status": {
+          "rid": "ri.prop.ee612c79-d19d-4dd4-8b74-5c6fb02df184",
+          "api_name": "status",
+          "display_name": "状态",
+          "description": "状态，来源字段 status。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.e08bd874-7abc-410d-92de-4bc53a1792e3",
+          "physical_column": "status",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "priority": {
+          "rid": "ri.prop.143d4c28-b575-4fcc-b64a-2ba26141c1a3",
+          "api_name": "priority",
+          "display_name": "优先级",
+          "description": "优先级，来源字段 priority。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.31eb4b88-2742-46af-8c81-97cc83f1cd97",
+          "physical_column": "priority",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "reason": {
+          "rid": "ri.prop.338cc5a5-15bd-4c31-a940-79de8e651ce8",
+          "api_name": "reason",
+          "display_name": "原因",
+          "description": "原因，来源字段 reason。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.7cf047ae-6e91-468f-8ed5-02964ec91c09",
+          "physical_column": "reason",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "created_at": {
+          "rid": "ri.prop.2862f2ed-3f99-4e6c-a86e-817520e8301e",
+          "api_name": "created_at",
+          "display_name": "创建时间",
+          "description": "创建时间，来源字段 created_at。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "inherit_from_shared_property_type_rid": "ri.shprop.540615bf-c1eb-4a1b-9da7-9e11effe26d8",
+          "physical_column": "created_at",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "closed_at": {
+          "rid": "ri.prop.3a811fca-d521-42e2-a60d-ac0f8ec4933c",
+          "api_name": "closed_at",
+          "display_name": "关闭时间",
+          "description": "关闭时间，来源字段 closed_at。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "physical_column": "closed_at",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16",
+        "ri.iface.ac308ebf-e455-4983-bb57-b14d309ee3e8"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.ff8a0fb0-4aa2-464a-aadb-10bc5e4d6de5"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.maintenance_work_order",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.maintenance_work_order"
+      }
+    },
+    "ri.obj.b04b1ad5-2888-4f10-b5bb-82316f4b41e2": {
+      "rid": "ri.obj.b04b1ad5-2888-4f10-b5bb-82316f4b41e2",
+      "api_name": "quality_inspection",
+      "display_name": "质量检验",
+      "description": "针对产品或工序的质量检验活动。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "quality_inspection_id": {
+          "rid": "ri.prop.f20081e7-d002-408a-ad8c-9c35b45096af",
+          "api_name": "quality_inspection_id",
+          "display_name": "质量检验ID",
+          "description": "质量检验ID，来源字段 quality_inspection_id。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5ac1df4c-746d-4ee6-a601-dc8f3383dc94",
+          "physical_column": "quality_inspection_id",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "inspection_type": {
+          "rid": "ri.prop.22c85259-e26f-4cb0-b995-7ba1b0f9fb03",
+          "api_name": "inspection_type",
+          "display_name": "检验类型",
+          "description": "检验类型，来源字段 inspection_type。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "physical_column": "inspection_type",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "status": {
+          "rid": "ri.prop.9a560826-9c91-490d-8ba7-4a0d6e08278c",
+          "api_name": "status",
+          "display_name": "状态",
+          "description": "状态，来源字段 status。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.e08bd874-7abc-410d-92de-4bc53a1792e3",
+          "physical_column": "status",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "result": {
+          "rid": "ri.prop.236c7e4c-e526-4170-afdb-669355c6bcf8",
+          "api_name": "result",
+          "display_name": "检验结果",
+          "description": "检验结果，来源字段 result。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "physical_column": "result",
+          "widget": {
+            "status": {
+              "color_map": {
+                "pass": "green",
+                "fail": "red",
+                "rework": "orange",
+                "pending": "gray"
+              }
+            }
+          },
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "created_at": {
+          "rid": "ri.prop.9832886f-2872-434a-9fd8-7a94a84cd008",
+          "api_name": "created_at",
+          "display_name": "创建时间",
+          "description": "创建时间，来源字段 created_at。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "inherit_from_shared_property_type_rid": "ri.shprop.540615bf-c1eb-4a1b-9da7-9e11effe26d8",
+          "physical_column": "created_at",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "inspected_at": {
+          "rid": "ri.prop.ff242215-dbbe-4ac0-b57a-8858fe38b93d",
+          "api_name": "inspected_at",
+          "display_name": "检验时间",
+          "description": "检验时间，来源字段 inspected_at。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "physical_column": "inspected_at",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "reason": {
+          "rid": "ri.prop.96a38ff7-617d-41de-be19-a13a53681ffc",
+          "api_name": "reason",
+          "display_name": "原因",
+          "description": "原因，来源字段 reason。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.7cf047ae-6e91-468f-8ed5-02964ec91c09",
+          "physical_column": "reason",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16",
+        "ri.iface.ac308ebf-e455-4983-bb57-b14d309ee3e8"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.f20081e7-d002-408a-ad8c-9c35b45096af"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.quality_inspection",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.quality_inspection"
+      }
+    },
+    "ri.obj.49276bef-7483-4343-bb69-7473d2c34b0e": {
+      "rid": "ri.obj.49276bef-7483-4343-bb69-7473d2c34b0e",
+      "api_name": "nonconformance",
+      "display_name": "不合格项",
+      "description": "由质量问题产生、需要处置的不合格项。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "nonconformance_id": {
+          "rid": "ri.prop.0c0edc4f-8d4c-4dfb-8ddf-f2cc3e7a6bcd",
+          "api_name": "nonconformance_id",
+          "display_name": "不合格项ID",
+          "description": "不合格项ID，来源字段 nonconformance_id。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5ac1df4c-746d-4ee6-a601-dc8f3383dc94",
+          "physical_column": "nonconformance_id",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "status": {
+          "rid": "ri.prop.9c329608-44c9-48a7-800e-a3f7515f7e63",
+          "api_name": "status",
+          "display_name": "状态",
+          "description": "状态，来源字段 status。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.e08bd874-7abc-410d-92de-4bc53a1792e3",
+          "physical_column": "status",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "severity": {
+          "rid": "ri.prop.45371a51-7f93-4f56-990f-96e5c9e3b102",
+          "api_name": "severity",
+          "display_name": "严重度",
+          "description": "严重度，来源字段 severity。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "physical_column": "severity",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "defect_type": {
+          "rid": "ri.prop.693725d6-9703-4343-9896-91474e476543",
+          "api_name": "defect_type",
+          "display_name": "缺陷类型",
+          "description": "缺陷类型，来源字段 defect_type。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "physical_column": "defect_type",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "disposition": {
+          "rid": "ri.prop.9354747c-c36c-4828-96c1-8d6931c427c9",
+          "api_name": "disposition",
+          "display_name": "处置方式",
+          "description": "处置方式，来源字段 disposition。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "physical_column": "disposition",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "reason": {
+          "rid": "ri.prop.c5e06b47-9bae-49dc-b111-369344604323",
+          "api_name": "reason",
+          "display_name": "原因",
+          "description": "原因，来源字段 reason。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.7cf047ae-6e91-468f-8ed5-02964ec91c09",
+          "physical_column": "reason",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "created_at": {
+          "rid": "ri.prop.99d30b51-8c26-4bb5-9dc9-d058e80622df",
+          "api_name": "created_at",
+          "display_name": "创建时间",
+          "description": "创建时间，来源字段 created_at。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "inherit_from_shared_property_type_rid": "ri.shprop.540615bf-c1eb-4a1b-9da7-9e11effe26d8",
+          "physical_column": "created_at",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "closed_at": {
+          "rid": "ri.prop.88fcb22a-e08b-4ba0-87d2-931f49a67b8a",
+          "api_name": "closed_at",
+          "display_name": "关闭时间",
+          "description": "关闭时间，来源字段 closed_at。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "physical_column": "closed_at",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16",
+        "ri.iface.ac308ebf-e455-4983-bb57-b14d309ee3e8"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.0c0edc4f-8d4c-4dfb-8ddf-f2cc3e7a6bcd"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.nonconformance",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.nonconformance"
+      }
+    },
+    "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02": {
+      "rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02",
+      "api_name": "role",
+      "display_name": "角色",
+      "description": "员工可被授权承担的业务职责，用于约束动作调用。",
+      "lifecycle_status": "ACTIVE",
+      "property_types": {
+        "role_id": {
+          "rid": "ri.prop.e8500f0d-7d64-4811-adc8-8d872412661e",
+          "api_name": "role_id",
+          "display_name": "角色ID",
+          "description": "角色ID，来源字段 role_id。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.5ac1df4c-746d-4ee6-a601-dc8f3383dc94",
+          "physical_column": "role_id",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "name": {
+          "rid": "ri.prop.2ad3e8a1-5042-4c0e-a698-88cc2316ee37",
+          "api_name": "name",
+          "display_name": "名称",
+          "description": "名称，来源字段 name。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.a363b7c7-6b48-46bf-99db-c81062e38585",
+          "physical_column": "name",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "description": {
+          "rid": "ri.prop.432058f5-e210-4108-abd9-2a0ff812563e",
+          "api_name": "description",
+          "display_name": "说明",
+          "description": "说明，来源字段 description。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "physical_column": "description",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "status": {
+          "rid": "ri.prop.7016094e-51ea-49eb-9ea9-93934ac247cf",
+          "api_name": "status",
+          "display_name": "状态",
+          "description": "状态，来源字段 status。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "inherit_from_shared_property_type_rid": "ri.shprop.e08bd874-7abc-410d-92de-4bc53a1792e3",
+          "physical_column": "status",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.b4cd9088-e217-40b5-81f2-53d75faecc16",
+        "ri.iface.ac308ebf-e455-4983-bb57-b14d309ee3e8"
+      ],
+      "primary_key_property_type_rids": [
+        "ri.prop.e8500f0d-7d64-4811-adc8-8d872412661e"
+      ],
+      "validation": {
+        "rules": []
+      },
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.role",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.role"
+      }
+    }
+  },
+  "link_types": {
+    "ri.link.5d341cb9-5848-47b2-aa20-7c2974fdeb2f": {
+      "rid": "ri.link.5d341cb9-5848-47b2-aa20-7c2974fdeb2f",
+      "api_name": "customer_places_sales_order",
+      "display_name": "客户下达销售订单",
+      "description": "客户下达销售订单的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.cb5952dd-d3dc-4bed-83e6-9251eba58e8d",
+      "target_object_type_rid": "ri.obj.9aa61179-5ab3-4acd-9338-371a51e060e4",
+      "property_types": {},
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Sales.SalesOrderHeader.CustomerID -> Sales.Customer.CustomerID",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.cf74667c-f4b4-4ace-b69b-895c54d1439c": {
+      "rid": "ri.link.cf74667c-f4b4-4ace-b69b-895c54d1439c",
+      "api_name": "sales_order_has_line",
+      "display_name": "销售订单包含明细",
+      "description": "销售订单包含明细的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.9aa61179-5ab3-4acd-9338-371a51e060e4",
+      "target_object_type_rid": "ri.obj.32fe06b6-8864-40e1-8a36-51c2bad7d35f",
+      "property_types": {},
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Sales.SalesOrderDetail.SalesOrderID -> Sales.SalesOrderHeader.SalesOrderID",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.3e0ac501-91f8-474c-b99b-c10cd6baa8af": {
+      "rid": "ri.link.3e0ac501-91f8-474c-b99b-c10cd6baa8af",
+      "api_name": "sales_order_line_requests_product",
+      "display_name": "销售订单明细需求产品",
+      "description": "销售订单明细需求产品的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.32fe06b6-8864-40e1-8a36-51c2bad7d35f",
+      "target_object_type_rid": "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e",
+      "property_types": {},
+      "cardinality": "MANY_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Sales.SalesOrderDetail.ProductID -> Production.Product.ProductID",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.ebfd6352-d6dd-4684-a8d7-b2686ace34c8": {
+      "rid": "ri.link.ebfd6352-d6dd-4684-a8d7-b2686ace34c8",
+      "api_name": "vendor_supplies_product",
+      "display_name": "供应商供应产品",
+      "description": "供应商供应产品的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.56700d8e-7995-4dad-a911-ba0d1d5cf67d",
+      "target_object_type_rid": "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e",
+      "property_types": {
+        "average_lead_time_days": {
+          "rid": "ri.prop.741cccd4-850c-460a-b1ac-32f53ac5f3b5",
+          "api_name": "average_lead_time_days",
+          "display_name": "平均提前期天数",
+          "description": "平均提前期天数，来源字段 AverageLeadTime。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "physical_column": "AverageLeadTime",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须为非负数。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": true,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "standard_price": {
+          "rid": "ri.prop.2f6edfa3-330a-464b-a788-1d05181433b5",
+          "api_name": "standard_price",
+          "display_name": "标准价格",
+          "description": "标准价格，来源字段 StandardPrice。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "inherit_from_shared_property_type_rid": "ri.shprop.68ee21c3-bc09-40d4-a232-b191376707a5",
+          "physical_column": "StandardPrice",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须为非负数。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": true,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "CONFIDENTIAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "cardinality": "MANY_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Purchasing.ProductVendor",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.55d79186-3c37-461a-bfd6-d027987bf456": {
+      "rid": "ri.link.55d79186-3c37-461a-bfd6-d027987bf456",
+      "api_name": "purchase_order_from_vendor",
+      "display_name": "采购订单来自供应商",
+      "description": "采购订单来自供应商的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.3a1265df-7767-4cef-ae86-d74043c34aa6",
+      "target_object_type_rid": "ri.obj.56700d8e-7995-4dad-a911-ba0d1d5cf67d",
+      "property_types": {},
+      "cardinality": "MANY_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Purchasing.PurchaseOrderHeader.VendorID -> Purchasing.Vendor.BusinessEntityID",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.2669d412-c128-4d13-b03f-573004a254b5": {
+      "rid": "ri.link.2669d412-c128-4d13-b03f-573004a254b5",
+      "api_name": "work_order_builds_product",
+      "display_name": "生产工单制造产品",
+      "description": "生产工单制造产品的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.236ef11e-4e70-43ac-adbb-14c2bd29148e",
+      "target_object_type_rid": "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e",
+      "property_types": {},
+      "cardinality": "MANY_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Production.WorkOrder.ProductID -> Production.Product.ProductID",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.56c32c2b-a8fe-465c-ac52-0e79c932a082": {
+      "rid": "ri.link.56c32c2b-a8fe-465c-ac52-0e79c932a082",
+      "api_name": "work_order_has_operation",
+      "display_name": "生产工单包含工序",
+      "description": "生产工单包含工序的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.236ef11e-4e70-43ac-adbb-14c2bd29148e",
+      "target_object_type_rid": "ri.obj.ee4a15c0-c5c8-4f4f-8b0b-77af0ceba6cf",
+      "property_types": {},
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Production.WorkOrderRouting.WorkOrderID -> Production.WorkOrder.WorkOrderID",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.043e56ba-69f7-4836-9baf-5e3d4dacca5e": {
+      "rid": "ri.link.043e56ba-69f7-4836-9baf-5e3d4dacca5e",
+      "api_name": "operation_runs_on_machine",
+      "display_name": "工序在设备上运行",
+      "description": "工序在设备上运行的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.ee4a15c0-c5c8-4f4f-8b0b-77af0ceba6cf",
+      "target_object_type_rid": "ri.obj.d2bc975b-2159-441b-ac7d-4610c165dcc6",
+      "property_types": {},
+      "cardinality": "MANY_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.operation_log.operation_key -> mes.machine.machine_id",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.operation_machine_assignment"
+      }
+    },
+    "ri.link.4cb89357-f862-4660-9422-f4b19741d651": {
+      "rid": "ri.link.4cb89357-f862-4660-9422-f4b19741d651",
+      "api_name": "employee_owns_sales_order",
+      "display_name": "员工负责销售订单",
+      "description": "员工负责销售订单的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5",
+      "target_object_type_rid": "ri.obj.9aa61179-5ab3-4acd-9338-371a51e060e4",
+      "property_types": {},
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Sales.SalesOrderHeader.SalesPersonID -> HumanResources.Employee.BusinessEntityID",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.b7b6ae8e-1f77-4e8f-b075-29f3a8635020": {
+      "rid": "ri.link.b7b6ae8e-1f77-4e8f-b075-29f3a8635020",
+      "api_name": "employee_creates_purchase_order",
+      "display_name": "员工创建采购订单",
+      "description": "员工创建采购订单的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5",
+      "target_object_type_rid": "ri.obj.3a1265df-7767-4cef-ae86-d74043c34aa6",
+      "property_types": {},
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Purchasing.PurchaseOrderHeader.EmployeeID -> HumanResources.Employee.BusinessEntityID",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.2273bf8f-e462-4ca4-8f86-dac27239926d": {
+      "rid": "ri.link.2273bf8f-e462-4ca4-8f86-dac27239926d",
+      "api_name": "employee_reports_operation",
+      "display_name": "员工上报工序",
+      "description": "员工上报工序的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5",
+      "target_object_type_rid": "ri.obj.ee4a15c0-c5c8-4f4f-8b0b-77af0ceba6cf",
+      "property_types": {},
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.operation_log.employee_id -> Production.WorkOrderRouting operation_key",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.7cd6c49b-842e-4191-8faa-3c6ff6462fb6": {
+      "rid": "ri.link.7cd6c49b-842e-4191-8faa-3c6ff6462fb6",
+      "api_name": "product_stored_at_location",
+      "display_name": "产品存放在库位",
+      "description": "产品存放在库位的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e",
+      "target_object_type_rid": "ri.obj.497d7205-8d6d-480a-82da-f33be3e7a4bf",
+      "property_types": {
+        "quantity": {
+          "rid": "ri.prop.f44717e1-4bbe-4380-b1fb-3e93580a06e0",
+          "api_name": "quantity",
+          "display_name": "数量",
+          "description": "数量，来源字段 Quantity。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_DOUBLE",
+          "inherit_from_shared_property_type_rid": "ri.shprop.7b19b900-1e8e-4d46-844e-096cb98872ce",
+          "physical_column": "Quantity",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段必须为非负数。",
+                "range": {
+                  "min": 0,
+                  "min_inclusive": true,
+                  "max_inclusive": true
+                }
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "shelf": {
+          "rid": "ri.prop.989a0b86-625e-4be5-8996-dd62ba992696",
+          "api_name": "shelf",
+          "display_name": "货架",
+          "description": "货架，来源字段 Shelf。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_STRING",
+          "physical_column": "Shelf",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "bin": {
+          "rid": "ri.prop.79d31d39-58ab-420f-b1c4-0f9e1f32937e",
+          "api_name": "bin",
+          "display_name": "货格",
+          "description": "货格，来源字段 Bin。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_INTEGER",
+          "physical_column": "Bin",
+          "validation": {
+            "rules": []
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "cardinality": "MANY_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Production.ProductInventory",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.58b609e4-31f5-42b4-b5f2-bd9fa1a6bf13": {
+      "rid": "ri.link.58b609e4-31f5-42b4-b5f2-bd9fa1a6bf13",
+      "api_name": "operation_occurs_at_location",
+      "display_name": "工序发生在地点",
+      "description": "工序发生在地点的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.ee4a15c0-c5c8-4f4f-8b0b-77af0ceba6cf",
+      "target_object_type_rid": "ri.obj.497d7205-8d6d-480a-82da-f33be3e7a4bf",
+      "property_types": {},
+      "cardinality": "MANY_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Production.WorkOrderRouting.LocationID -> Production.Location.LocationID",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.e5c3f076-d2e4-4bab-b1a7-49aa81b85ff9": {
+      "rid": "ri.link.e5c3f076-d2e4-4bab-b1a7-49aa81b85ff9",
+      "api_name": "production_schedule_schedules_operation",
+      "display_name": "生产排程安排工序",
+      "description": "生产排程安排工序的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.92d3b6d3-2105-4cc5-b3d8-b298447b0833",
+      "target_object_type_rid": "ri.obj.ee4a15c0-c5c8-4f4f-8b0b-77af0ceba6cf",
+      "property_types": {
+        "scheduled_start": {
+          "rid": "ri.prop.b026a3ce-ae63-4d03-8641-3965a29153de",
+          "api_name": "scheduled_start",
+          "display_name": "计划开始时间",
+          "description": "计划开始时间，来源字段 scheduled_start。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "physical_column": "scheduled_start",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        },
+        "scheduled_end": {
+          "rid": "ri.prop.984478f5-0d2d-45d8-8dfd-0ed128295192",
+          "api_name": "scheduled_end",
+          "display_name": "计划结束时间",
+          "description": "计划结束时间，来源字段 scheduled_end。",
+          "lifecycle_status": "ACTIVE",
+          "data_type": "DT_TIMESTAMP",
+          "physical_column": "scheduled_end",
+          "validation": {
+            "rules": [
+              {
+                "error_message": "该字段为必填项。",
+                "not_null": {}
+              }
+            ]
+          },
+          "compliance": {
+            "sensitivity": "INTERNAL",
+            "masking": "MASK_NONE"
+          }
+        }
+      },
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.scheduled_operation",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.85538881-06ac-4b50-a0c2-07ceafe1068d": {
+      "rid": "ri.link.85538881-06ac-4b50-a0c2-07ceafe1068d",
+      "api_name": "purchase_order_has_line",
+      "display_name": "采购订单包含明细",
+      "description": "采购订单包含明细的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.3a1265df-7767-4cef-ae86-d74043c34aa6",
+      "target_object_type_rid": "ri.obj.f194e0be-0f5f-4666-9c96-16b25a4921f1",
+      "property_types": {},
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Purchasing.PurchaseOrderDetail.PurchaseOrderID -> Purchasing.PurchaseOrderHeader.PurchaseOrderID",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.47772976-23f5-43f1-93c5-17bee0d719a6": {
+      "rid": "ri.link.47772976-23f5-43f1-93c5-17bee0d719a6",
+      "api_name": "purchase_order_line_requests_product",
+      "display_name": "采购订单明细需求产品",
+      "description": "采购订单明细需求产品的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.f194e0be-0f5f-4666-9c96-16b25a4921f1",
+      "target_object_type_rid": "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e",
+      "property_types": {},
+      "cardinality": "MANY_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Purchasing.PurchaseOrderDetail.ProductID -> Production.Product.ProductID",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.00acb645-89b7-479f-a835-fe4ea834eda0": {
+      "rid": "ri.link.00acb645-89b7-479f-a835-fe4ea834eda0",
+      "api_name": "assembly_uses_bom_component",
+      "display_name": "装配件使用BOM组件",
+      "description": "装配件使用BOM组件的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e",
+      "target_object_type_rid": "ri.obj.60c840e0-015b-43db-828e-be4be851abc5",
+      "property_types": {},
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Production.BillOfMaterials.ProductAssemblyID -> Production.Product.ProductID",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.1749ded9-716b-4375-a992-912ec518e306": {
+      "rid": "ri.link.1749ded9-716b-4375-a992-912ec518e306",
+      "api_name": "bom_component_requires_product",
+      "display_name": "BOM组件需要产品",
+      "description": "BOM组件需要产品的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.60c840e0-015b-43db-828e-be4be851abc5",
+      "target_object_type_rid": "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e",
+      "property_types": {},
+      "cardinality": "MANY_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Production.BillOfMaterials.ComponentID -> Production.Product.ProductID",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.629edd59-ae61-4bea-8d0c-f99610591b4c": {
+      "rid": "ri.link.629edd59-ae61-4bea-8d0c-f99610591b4c",
+      "api_name": "sales_order_drives_work_order",
+      "display_name": "销售订单驱动生产工单",
+      "description": "销售订单驱动生产工单的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.9aa61179-5ab3-4acd-9338-371a51e060e4",
+      "target_object_type_rid": "ri.obj.236ef11e-4e70-43ac-adbb-14c2bd29148e",
+      "property_types": {},
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.work_order_demand_link",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.work_order_demand_link"
+      }
+    },
+    "ri.link.f29e1a24-c5c5-4eb1-b855-4bae43b8a08b": {
+      "rid": "ri.link.f29e1a24-c5c5-4eb1-b855-4bae43b8a08b",
+      "api_name": "employee_creates_sales_order",
+      "display_name": "员工创建销售订单",
+      "description": "员工创建销售订单的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5",
+      "target_object_type_rid": "ri.obj.9aa61179-5ab3-4acd-9338-371a51e060e4",
+      "property_types": {},
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "Sales.SalesOrderHeader.SalesPersonID -> HumanResources.Employee.BusinessEntityID",
+        "writeback_enabled": false
+      }
+    },
+    "ri.link.f1225432-8187-4ba2-9acf-a8854afd252b": {
+      "rid": "ri.link.f1225432-8187-4ba2-9acf-a8854afd252b",
+      "api_name": "machine_has_maintenance_work_order",
+      "display_name": "设备关联维修工单",
+      "description": "设备关联维修工单的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.d2bc975b-2159-441b-ac7d-4610c165dcc6",
+      "target_object_type_rid": "ri.obj.7496b500-efad-4d83-8a8e-923c9a29abcb",
+      "property_types": {},
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.maintenance_work_order.machine_id -> mes.machine.machine_id",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.maintenance_work_order.machine_id -> mes.machine.machine_id"
+      }
+    },
+    "ri.link.aa11be60-a809-4598-9eff-fa6ac358e32e": {
+      "rid": "ri.link.aa11be60-a809-4598-9eff-fa6ac358e32e",
+      "api_name": "employee_assigned_maintenance_work_order",
+      "display_name": "员工分配到维修工单",
+      "description": "员工分配到维修工单的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5",
+      "target_object_type_rid": "ri.obj.7496b500-efad-4d83-8a8e-923c9a29abcb",
+      "property_types": {},
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.maintenance_work_order.assigned_employee_id -> HumanResources.Employee.BusinessEntityID",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.maintenance_work_order.assigned_employee_id -> HumanResources.Employee.BusinessEntityID"
+      }
+    },
+    "ri.link.2b971224-f2b6-47c7-afb9-ec39a4a6c0c8": {
+      "rid": "ri.link.2b971224-f2b6-47c7-afb9-ec39a4a6c0c8",
+      "api_name": "quality_inspection_for_operation",
+      "display_name": "质量检验针对工序",
+      "description": "质量检验针对工序的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.b04b1ad5-2888-4f10-b5bb-82316f4b41e2",
+      "target_object_type_rid": "ri.obj.ee4a15c0-c5c8-4f4f-8b0b-77af0ceba6cf",
+      "property_types": {},
+      "cardinality": "MANY_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.quality_inspection.operation_key -> Production.WorkOrderRouting operation_key",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.quality_inspection.operation_key -> Production.WorkOrderRouting operation_key"
+      }
+    },
+    "ri.link.6315c12d-028c-4bfa-b7e5-216ac2cf781d": {
+      "rid": "ri.link.6315c12d-028c-4bfa-b7e5-216ac2cf781d",
+      "api_name": "quality_inspection_for_product",
+      "display_name": "质量检验针对产品",
+      "description": "质量检验针对产品的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.b04b1ad5-2888-4f10-b5bb-82316f4b41e2",
+      "target_object_type_rid": "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e",
+      "property_types": {},
+      "cardinality": "MANY_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.quality_inspection.product_id -> Production.Product.ProductID",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.quality_inspection.product_id -> Production.Product.ProductID"
+      }
+    },
+    "ri.link.9eeeb08a-3da8-485e-92c5-6ea25cbace90": {
+      "rid": "ri.link.9eeeb08a-3da8-485e-92c5-6ea25cbace90",
+      "api_name": "employee_performs_quality_inspection",
+      "display_name": "员工执行质量检验",
+      "description": "员工执行质量检验的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5",
+      "target_object_type_rid": "ri.obj.b04b1ad5-2888-4f10-b5bb-82316f4b41e2",
+      "property_types": {},
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.quality_inspection.inspector_employee_id -> HumanResources.Employee.BusinessEntityID",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.quality_inspection.inspector_employee_id -> HumanResources.Employee.BusinessEntityID"
+      }
+    },
+    "ri.link.d3bc95db-f7ab-4037-96b7-25d0c4217175": {
+      "rid": "ri.link.d3bc95db-f7ab-4037-96b7-25d0c4217175",
+      "api_name": "quality_inspection_finds_nonconformance",
+      "display_name": "质量检验发现不合格项",
+      "description": "质量检验发现不合格项的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.b04b1ad5-2888-4f10-b5bb-82316f4b41e2",
+      "target_object_type_rid": "ri.obj.49276bef-7483-4343-bb69-7473d2c34b0e",
+      "property_types": {},
+      "cardinality": "ONE_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.nonconformance.quality_inspection_id -> mes.quality_inspection.quality_inspection_id",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.nonconformance.quality_inspection_id -> mes.quality_inspection.quality_inspection_id"
+      }
+    },
+    "ri.link.9f28e53e-5c2a-4cb1-8077-f172bcaa27e9": {
+      "rid": "ri.link.9f28e53e-5c2a-4cb1-8077-f172bcaa27e9",
+      "api_name": "nonconformance_affects_work_order",
+      "display_name": "不合格项影响生产工单",
+      "description": "不合格项影响生产工单的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.49276bef-7483-4343-bb69-7473d2c34b0e",
+      "target_object_type_rid": "ri.obj.236ef11e-4e70-43ac-adbb-14c2bd29148e",
+      "property_types": {},
+      "cardinality": "MANY_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.nonconformance.work_order_id -> Production.WorkOrder.WorkOrderID",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.nonconformance.work_order_id -> Production.WorkOrder.WorkOrderID"
+      }
+    },
+    "ri.link.ad24ea37-85f3-45ac-862c-9c9d378b7171": {
+      "rid": "ri.link.ad24ea37-85f3-45ac-862c-9c9d378b7171",
+      "api_name": "nonconformance_affects_product",
+      "display_name": "不合格项影响产品",
+      "description": "不合格项影响产品的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.49276bef-7483-4343-bb69-7473d2c34b0e",
+      "target_object_type_rid": "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e",
+      "property_types": {},
+      "cardinality": "MANY_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.nonconformance.product_id -> Production.Product.ProductID",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.nonconformance.product_id -> Production.Product.ProductID"
+      }
+    },
+    "ri.link.4bfd7ec0-2d50-4a4b-96dd-4d6f441b1659": {
+      "rid": "ri.link.4bfd7ec0-2d50-4a4b-96dd-4d6f441b1659",
+      "api_name": "employee_has_role",
+      "display_name": "员工拥有角色",
+      "description": "员工拥有角色的事实关系。",
+      "lifecycle_status": "ACTIVE",
+      "source_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5",
+      "target_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02",
+      "property_types": {},
+      "cardinality": "MANY_TO_MANY",
+      "primary_key_property_type_rids": [],
+      "validation": {
+        "rules": []
+      },
+      "implements_interface_type_rids": [
+        "ri.iface.11ab68f2-d777-48bd-80af-9b316eb9176f"
+      ],
+      "asset_mapping": {
+        "read_connection_id": "adventureworks_postgres",
+        "read_asset_path": "mes.employee_role",
+        "writeback_enabled": true,
+        "writeback_connection_id": "adventureworks_postgres",
+        "writeback_asset_path": "mes.employee_role"
+      }
+    }
+  },
+  "action_types": {
+    "ri.action.6231bae0-fd68-4242-935f-da4e65bcd269": {
+      "rid": "ri.action.6231bae0-fd68-4242-935f-da4e65bcd269",
+      "api_name": "sales_create_sales_order",
+      "display_name": "创建销售订单",
+      "description": "创建客户需求，并生成销售订单及明细。",
+      "lifecycle_status": "ACTIVE",
+      "parameters": [
+        {
+          "api_name": "customer",
+          "display_name": "客户",
+          "description": "动作参数：客户。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.cb5952dd-d3dc-4bed-83e6-9251eba58e8d"
+        },
+        {
+          "api_name": "employee",
+          "display_name": "员工",
+          "description": "动作参数：员工。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5"
+        },
+        {
+          "api_name": "items_json",
+          "display_name": "明细JSON",
+          "description": "动作参数：明细JSON。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "due_date",
+          "display_name": "交期",
+          "description": "动作参数：交期。",
+          "required": true,
+          "explicit_type": "DT_TIMESTAMP"
+        },
+        {
+          "api_name": "required_role",
+          "display_name": "必需角色",
+          "description": "动作参数：必需角色。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02"
+        }
+      ],
+      "execution": {
+        "type": "ENGINE_WEBHOOK",
+        "is_batch": false,
+        "is_sync": true,
+        "webhook_config_json": "{\"tool\":\"sales.create_sales_order\",\"audit\":true}"
+      },
+      "safety_level": "SAFETY_NON_IDEMPOTENT",
+      "side_effects": [
+        {
+          "category": "ACCESS_CONTROL",
+          "description": "要求 employee 通过 employee_has_role 具备 sales_representative 角色。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建 sales_order 和 sales_order_line 记录。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建客户/订单、订单/明细、明细/产品、员工/订单关系。"
+        }
+      ]
+    },
+    "ri.action.80e43637-d5d8-4822-8eea-42d4157dc78e": {
+      "rid": "ri.action.80e43637-d5d8-4822-8eea-42d4157dc78e",
+      "api_name": "production_create_work_order",
+      "display_name": "创建生产工单",
+      "description": "基于产品需求创建可执行生产工单和计划工序。",
+      "lifecycle_status": "ACTIVE",
+      "parameters": [
+        {
+          "api_name": "sales_order",
+          "display_name": "销售订单",
+          "description": "动作参数：销售订单。",
+          "required": false,
+          "derived_from_object_type_rid": "ri.obj.9aa61179-5ab3-4acd-9338-371a51e060e4"
+        },
+        {
+          "api_name": "product",
+          "display_name": "产品",
+          "description": "动作参数：产品。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e"
+        },
+        {
+          "api_name": "quantity",
+          "display_name": "数量",
+          "description": "动作参数：数量。",
+          "required": true,
+          "explicit_type": "DT_DOUBLE"
+        },
+        {
+          "api_name": "due_date",
+          "display_name": "交期",
+          "description": "动作参数：交期。",
+          "required": true,
+          "explicit_type": "DT_TIMESTAMP"
+        },
+        {
+          "api_name": "required_role",
+          "display_name": "必需角色",
+          "description": "动作参数：必需角色。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02"
+        }
+      ],
+      "execution": {
+        "type": "ENGINE_WEBHOOK",
+        "is_batch": false,
+        "is_sync": true,
+        "webhook_config_json": "{\"tool\":\"production.create_work_order\",\"audit\":true}"
+      },
+      "safety_level": "SAFETY_NON_IDEMPOTENT",
+      "side_effects": [
+        {
+          "category": "ACCESS_CONTROL",
+          "description": "要求 employee 通过 employee_has_role 具备 production_scheduler 角色。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建 work_order 和 operation 记录。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建 work_order_builds_product、work_order_has_operation，以及可选的 sales_order_drives_work_order 关系。"
+        }
+      ]
+    },
+    "ri.action.a6c169ea-c37c-4fa8-8af1-bfdc0168cb49": {
+      "rid": "ri.action.a6c169ea-c37c-4fa8-8af1-bfdc0168cb49",
+      "api_name": "inventory_check_availability",
+      "display_name": "检查库存可用量",
+      "description": "按产品和库位计算可用量、组件需求和短缺量。",
+      "lifecycle_status": "ACTIVE",
+      "parameters": [
+        {
+          "api_name": "product",
+          "display_name": "产品",
+          "description": "动作参数：产品。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e"
+        },
+        {
+          "api_name": "required_quantity",
+          "display_name": "需求数量",
+          "description": "动作参数：需求数量。",
+          "required": true,
+          "explicit_type": "DT_DOUBLE"
+        },
+        {
+          "api_name": "required_role",
+          "display_name": "必需角色",
+          "description": "动作参数：必需角色。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02"
+        }
+      ],
+      "execution": {
+        "type": "ENGINE_SQL_RUNNER",
+        "is_batch": false,
+        "is_sync": true,
+        "sql_template": "select sum(quantity) as available_quantity from Production.ProductInventory where ProductID = :product_id"
+      },
+      "safety_level": "SAFETY_READ_ONLY",
+      "side_effects": [
+        {
+          "category": "ACCESS_CONTROL",
+          "description": "要求 employee 通过 employee_has_role 具备 warehouse_operator 角色。"
+        }
+      ]
+    },
+    "ri.action.3d376632-596b-4f1c-8822-0d295a7bec90": {
+      "rid": "ri.action.3d376632-596b-4f1c-8822-0d295a7bec90",
+      "api_name": "procurement_create_purchase_order",
+      "display_name": "创建采购订单",
+      "description": "向供应商下达补料采购订单。",
+      "lifecycle_status": "ACTIVE",
+      "parameters": [
+        {
+          "api_name": "vendor",
+          "display_name": "供应商",
+          "description": "动作参数：供应商。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.56700d8e-7995-4dad-a911-ba0d1d5cf67d"
+        },
+        {
+          "api_name": "employee",
+          "display_name": "员工",
+          "description": "动作参数：员工。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5"
+        },
+        {
+          "api_name": "items_json",
+          "display_name": "明细JSON",
+          "description": "动作参数：明细JSON。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "reason",
+          "display_name": "原因",
+          "description": "动作参数：原因。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "required_role",
+          "display_name": "必需角色",
+          "description": "动作参数：必需角色。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02"
+        }
+      ],
+      "execution": {
+        "type": "ENGINE_WEBHOOK",
+        "is_batch": false,
+        "is_sync": true,
+        "webhook_config_json": "{\"tool\":\"procurement.create_purchase_order\",\"audit\":true}"
+      },
+      "safety_level": "SAFETY_NON_IDEMPOTENT",
+      "side_effects": [
+        {
+          "category": "ACCESS_CONTROL",
+          "description": "要求 employee 通过 employee_has_role 具备 buyer 角色。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建 purchase_order 和 purchase_order_line 记录。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建 purchase_order_from_vendor、purchase_order_has_line、purchase_order_line_requests_product 和 employee_creates_purchase_order 关系。"
+        }
+      ]
+    },
+    "ri.action.f1b42b44-29d5-4bfa-8ec6-eea8ffdf17b1": {
+      "rid": "ri.action.f1b42b44-29d5-4bfa-8ec6-eea8ffdf17b1",
+      "api_name": "warehouse_receive_purchase_order",
+      "display_name": "采购收货入库",
+      "description": "将采购到货接收入库，并更新采购明细收货数量和库存关系数量。",
+      "lifecycle_status": "ACTIVE",
+      "parameters": [
+        {
+          "api_name": "purchase_order",
+          "display_name": "采购订单",
+          "description": "动作参数：采购订单。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.3a1265df-7767-4cef-ae86-d74043c34aa6"
+        },
+        {
+          "api_name": "location",
+          "display_name": "库位",
+          "description": "动作参数：库位。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.497d7205-8d6d-480a-82da-f33be3e7a4bf"
+        },
+        {
+          "api_name": "received_items_json",
+          "display_name": "收货明细JSON",
+          "description": "动作参数：收货明细JSON。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "required_role",
+          "display_name": "必需角色",
+          "description": "动作参数：必需角色。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02"
+        }
+      ],
+      "execution": {
+        "type": "ENGINE_WEBHOOK",
+        "is_batch": false,
+        "is_sync": true,
+        "webhook_config_json": "{\"tool\":\"warehouse.receive_purchase_order\",\"audit\":true}"
+      },
+      "safety_level": "SAFETY_NON_IDEMPOTENT",
+      "side_effects": [
+        {
+          "category": "ACCESS_CONTROL",
+          "description": "要求 employee 通过 employee_has_role 具备 warehouse_operator 角色。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "更新 purchase_order_line 的接收/拒收数量。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "更新 product_stored_at_location 的数量关系属性。"
+        }
+      ]
+    },
+    "ri.action.8b6ffcfe-372f-483b-960d-bd487816a13e": {
+      "rid": "ri.action.8b6ffcfe-372f-483b-960d-bd487816a13e",
+      "api_name": "worker_report_operation_progress",
+      "display_name": "上报工序进度",
+      "description": "由生产人员上报工序状态、时间和完成数量。",
+      "lifecycle_status": "ACTIVE",
+      "parameters": [
+        {
+          "api_name": "operation",
+          "display_name": "工序",
+          "description": "动作参数：工序。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.ee4a15c0-c5c8-4f4f-8b0b-77af0ceba6cf"
+        },
+        {
+          "api_name": "employee",
+          "display_name": "员工",
+          "description": "动作参数：员工。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5"
+        },
+        {
+          "api_name": "status",
+          "display_name": "状态",
+          "description": "动作参数：状态。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "quantity_completed",
+          "display_name": "完成数量",
+          "description": "动作参数：完成数量。",
+          "required": false,
+          "explicit_type": "DT_DOUBLE"
+        },
+        {
+          "api_name": "reason",
+          "display_name": "原因",
+          "description": "动作参数：原因。",
+          "required": false,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "required_role",
+          "display_name": "必需角色",
+          "description": "动作参数：必需角色。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02"
+        }
+      ],
+      "execution": {
+        "type": "ENGINE_WEBHOOK",
+        "is_batch": false,
+        "is_sync": true,
+        "webhook_config_json": "{\"tool\":\"worker.report_operation_progress\",\"audit\":true}"
+      },
+      "safety_level": "SAFETY_NON_IDEMPOTENT",
+      "side_effects": [
+        {
+          "category": "ACCESS_CONTROL",
+          "description": "要求 employee 通过 employee_has_role 具备 production_worker 角色。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "更新 operation 的实际开始、实际结束和状态字段。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建或更新 employee_reports_operation 关系。"
+        }
+      ]
+    },
+    "ri.action.ad16c0eb-9488-441e-8af1-33116396a21d": {
+      "rid": "ri.action.ad16c0eb-9488-441e-8af1-33116396a21d",
+      "api_name": "production_create_schedule",
+      "display_name": "创建生产排程",
+      "description": "创建生产排程并将工序放入计划时间窗口。",
+      "lifecycle_status": "ACTIVE",
+      "parameters": [
+        {
+          "api_name": "employee",
+          "display_name": "员工",
+          "description": "动作参数：员工。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5"
+        },
+        {
+          "api_name": "name",
+          "display_name": "名称",
+          "description": "动作参数：名称。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "operations_json",
+          "display_name": "工序JSON",
+          "description": "动作参数：工序JSON。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "required_role",
+          "display_name": "必需角色",
+          "description": "动作参数：必需角色。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02"
+        }
+      ],
+      "execution": {
+        "type": "ENGINE_WEBHOOK",
+        "is_batch": false,
+        "is_sync": true,
+        "webhook_config_json": "{\"tool\":\"production.create.schedule\",\"audit\":true}"
+      },
+      "safety_level": "SAFETY_NON_IDEMPOTENT",
+      "side_effects": [
+        {
+          "category": "ACCESS_CONTROL",
+          "description": "要求 employee 通过 employee_has_role 具备 production_planner 角色。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建 production_schedule。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建带计划时间的 production_schedule_schedules_operation 关系。"
+        }
+      ]
+    },
+    "ri.action.ba7175e8-4664-44d0-81e4-af9685a5a799": {
+      "rid": "ri.action.ba7175e8-4664-44d0-81e4-af9685a5a799",
+      "api_name": "production_reschedule_operation",
+      "display_name": "重排工序",
+      "description": "调整工序在生产排程中的计划开始和结束时间。",
+      "lifecycle_status": "ACTIVE",
+      "parameters": [
+        {
+          "api_name": "production_schedule",
+          "display_name": "生产排程",
+          "description": "动作参数：生产排程。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.92d3b6d3-2105-4cc5-b3d8-b298447b0833"
+        },
+        {
+          "api_name": "operation",
+          "display_name": "工序",
+          "description": "动作参数：工序。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.ee4a15c0-c5c8-4f4f-8b0b-77af0ceba6cf"
+        },
+        {
+          "api_name": "scheduled_start",
+          "display_name": "计划开始时间",
+          "description": "动作参数：计划开始时间。",
+          "required": true,
+          "explicit_type": "DT_TIMESTAMP"
+        },
+        {
+          "api_name": "scheduled_end",
+          "display_name": "计划结束时间",
+          "description": "动作参数：计划结束时间。",
+          "required": true,
+          "explicit_type": "DT_TIMESTAMP"
+        },
+        {
+          "api_name": "reason",
+          "display_name": "原因",
+          "description": "动作参数：原因。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "required_role",
+          "display_name": "必需角色",
+          "description": "动作参数：必需角色。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02"
+        }
+      ],
+      "execution": {
+        "type": "ENGINE_WEBHOOK",
+        "is_batch": false,
+        "is_sync": true,
+        "webhook_config_json": "{\"tool\":\"production.reschedule.operation\",\"audit\":true}"
+      },
+      "safety_level": "SAFETY_NON_IDEMPOTENT",
+      "side_effects": [
+        {
+          "category": "ACCESS_CONTROL",
+          "description": "要求 employee 通过 employee_has_role 具备 production_planner 角色。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "更新 production_schedule_schedules_operation 的 scheduled_start/scheduled_end。"
+        }
+      ]
+    },
+    "ri.action.164ece2f-0f62-4f03-9605-d4038debcc3a": {
+      "rid": "ri.action.164ece2f-0f62-4f03-9605-d4038debcc3a",
+      "api_name": "machine_update_status",
+      "display_name": "更新设备状态",
+      "description": "更新设备运行状态，并使受影响工序可被查询。",
+      "lifecycle_status": "ACTIVE",
+      "parameters": [
+        {
+          "api_name": "machine",
+          "display_name": "设备",
+          "description": "动作参数：设备。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.d2bc975b-2159-441b-ac7d-4610c165dcc6"
+        },
+        {
+          "api_name": "employee",
+          "display_name": "员工",
+          "description": "动作参数：员工。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5"
+        },
+        {
+          "api_name": "status",
+          "display_name": "状态",
+          "description": "动作参数：状态。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "reason",
+          "display_name": "原因",
+          "description": "动作参数：原因。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "required_role",
+          "display_name": "必需角色",
+          "description": "动作参数：必需角色。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02"
+        }
+      ],
+      "execution": {
+        "type": "ENGINE_WEBHOOK",
+        "is_batch": false,
+        "is_sync": true,
+        "webhook_config_json": "{\"tool\":\"machine.update.status\",\"audit\":true}"
+      },
+      "safety_level": "SAFETY_IDEMPOTENT_WRITE",
+      "side_effects": [
+        {
+          "category": "ACCESS_CONTROL",
+          "description": "要求 employee 通过 employee_has_role 具备 maintenance_technician 角色。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "更新 machine 状态。"
+        }
+      ]
+    },
+    "ri.action.f6208c0d-d613-4a90-8e9c-d9f8fc76831d": {
+      "rid": "ri.action.f6208c0d-d613-4a90-8e9c-d9f8fc76831d",
+      "api_name": "maintenance_create_work_order",
+      "display_name": "创建维修工单",
+      "description": "针对设备故障或计划保养创建维修工单。",
+      "lifecycle_status": "ACTIVE",
+      "parameters": [
+        {
+          "api_name": "machine",
+          "display_name": "设备",
+          "description": "动作参数：设备。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.d2bc975b-2159-441b-ac7d-4610c165dcc6"
+        },
+        {
+          "api_name": "employee",
+          "display_name": "员工",
+          "description": "动作参数：员工。",
+          "required": false,
+          "derived_from_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5"
+        },
+        {
+          "api_name": "priority",
+          "display_name": "优先级",
+          "description": "动作参数：优先级。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "reason",
+          "display_name": "原因",
+          "description": "动作参数：原因。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "required_role",
+          "display_name": "必需角色",
+          "description": "动作参数：必需角色。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02"
+        }
+      ],
+      "execution": {
+        "type": "ENGINE_WEBHOOK",
+        "is_batch": false,
+        "is_sync": true,
+        "webhook_config_json": "{\"tool\":\"maintenance.create.work.order\",\"audit\":true}"
+      },
+      "safety_level": "SAFETY_NON_IDEMPOTENT",
+      "side_effects": [
+        {
+          "category": "ACCESS_CONTROL",
+          "description": "要求 employee 通过 employee_has_role 具备 maintenance_technician 角色。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建 maintenance_work_order。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建 machine_has_maintenance_work_order，以及可选的 employee_assigned_maintenance_work_order 关系。"
+        }
+      ]
+    },
+    "ri.action.02f642ba-b5cf-40af-abf9-1d18e8a19a74": {
+      "rid": "ri.action.02f642ba-b5cf-40af-abf9-1d18e8a19a74",
+      "api_name": "maintenance_close_work_order",
+      "display_name": "关闭维修工单",
+      "description": "记录维修处理结论并关闭维修工单。",
+      "lifecycle_status": "ACTIVE",
+      "parameters": [
+        {
+          "api_name": "maintenance_work_order",
+          "display_name": "维修工单",
+          "description": "动作参数：维修工单。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.7496b500-efad-4d83-8a8e-923c9a29abcb"
+        },
+        {
+          "api_name": "employee",
+          "display_name": "员工",
+          "description": "动作参数：员工。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5"
+        },
+        {
+          "api_name": "resolution",
+          "display_name": "处理结论",
+          "description": "动作参数：处理结论。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "machine_status",
+          "display_name": "设备状态",
+          "description": "动作参数：设备状态。",
+          "required": false,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "required_role",
+          "display_name": "必需角色",
+          "description": "动作参数：必需角色。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02"
+        }
+      ],
+      "execution": {
+        "type": "ENGINE_WEBHOOK",
+        "is_batch": false,
+        "is_sync": true,
+        "webhook_config_json": "{\"tool\":\"maintenance.close.work.order\",\"audit\":true}"
+      },
+      "safety_level": "SAFETY_NON_IDEMPOTENT",
+      "side_effects": [
+        {
+          "category": "ACCESS_CONTROL",
+          "description": "要求 employee 通过 employee_has_role 具备 maintenance_technician 角色。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "更新 maintenance_work_order 的状态和 closed_at。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "可选更新 machine 状态。"
+        }
+      ]
+    },
+    "ri.action.386b6451-912d-4287-9cb4-8fe5144141b5": {
+      "rid": "ri.action.386b6451-912d-4287-9cb4-8fe5144141b5",
+      "api_name": "quality_create_inspection",
+      "display_name": "创建质量检验",
+      "description": "为产品或工序创建质量检验活动。",
+      "lifecycle_status": "ACTIVE",
+      "parameters": [
+        {
+          "api_name": "employee",
+          "display_name": "员工",
+          "description": "动作参数：员工。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.422ac969-4d2c-441c-87e9-d533b9c2abb5"
+        },
+        {
+          "api_name": "operation",
+          "display_name": "工序",
+          "description": "动作参数：工序。",
+          "required": false,
+          "derived_from_object_type_rid": "ri.obj.ee4a15c0-c5c8-4f4f-8b0b-77af0ceba6cf"
+        },
+        {
+          "api_name": "product",
+          "display_name": "产品",
+          "description": "动作参数：产品。",
+          "required": false,
+          "derived_from_object_type_rid": "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e"
+        },
+        {
+          "api_name": "inspection_type",
+          "display_name": "检验类型",
+          "description": "动作参数：检验类型。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "required_role",
+          "display_name": "必需角色",
+          "description": "动作参数：必需角色。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02"
+        }
+      ],
+      "execution": {
+        "type": "ENGINE_WEBHOOK",
+        "is_batch": false,
+        "is_sync": true,
+        "webhook_config_json": "{\"tool\":\"quality.create.inspection\",\"audit\":true}"
+      },
+      "safety_level": "SAFETY_NON_IDEMPOTENT",
+      "side_effects": [
+        {
+          "category": "ACCESS_CONTROL",
+          "description": "要求 employee 通过 employee_has_role 具备 quality_inspector 角色。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建 quality_inspection。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建 employee_performs_quality_inspection 和检验目标关系。"
+        }
+      ]
+    },
+    "ri.action.555e9754-e631-43e6-a2a9-615db23f7474": {
+      "rid": "ri.action.555e9754-e631-43e6-a2a9-615db23f7474",
+      "api_name": "quality_record_inspection_result",
+      "display_name": "记录检验结果",
+      "description": "记录质量检验结果、状态、检验时间和原因。",
+      "lifecycle_status": "ACTIVE",
+      "parameters": [
+        {
+          "api_name": "quality_inspection",
+          "display_name": "质量检验",
+          "description": "动作参数：质量检验。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.b04b1ad5-2888-4f10-b5bb-82316f4b41e2"
+        },
+        {
+          "api_name": "result",
+          "display_name": "检验结果",
+          "description": "动作参数：检验结果。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "reason",
+          "display_name": "原因",
+          "description": "动作参数：原因。",
+          "required": false,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "required_role",
+          "display_name": "必需角色",
+          "description": "动作参数：必需角色。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02"
+        }
+      ],
+      "execution": {
+        "type": "ENGINE_WEBHOOK",
+        "is_batch": false,
+        "is_sync": true,
+        "webhook_config_json": "{\"tool\":\"quality.record.inspection.result\",\"audit\":true}"
+      },
+      "safety_level": "SAFETY_NON_IDEMPOTENT",
+      "side_effects": [
+        {
+          "category": "ACCESS_CONTROL",
+          "description": "要求 employee 通过 employee_has_role 具备 quality_inspector 角色。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "更新 quality_inspection 的结果、状态和 inspected_at。"
+        }
+      ]
+    },
+    "ri.action.3c8b6319-3c3a-4e6d-a0f5-8fe8bcfa70fe": {
+      "rid": "ri.action.3c8b6319-3c3a-4e6d-a0f5-8fe8bcfa70fe",
+      "api_name": "quality_create_nonconformance",
+      "display_name": "创建不合格项",
+      "description": "基于检验结果创建需要处置的不合格项。",
+      "lifecycle_status": "ACTIVE",
+      "parameters": [
+        {
+          "api_name": "quality_inspection",
+          "display_name": "质量检验",
+          "description": "动作参数：质量检验。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.b04b1ad5-2888-4f10-b5bb-82316f4b41e2"
+        },
+        {
+          "api_name": "work_order",
+          "display_name": "生产工单",
+          "description": "动作参数：生产工单。",
+          "required": false,
+          "derived_from_object_type_rid": "ri.obj.236ef11e-4e70-43ac-adbb-14c2bd29148e"
+        },
+        {
+          "api_name": "product",
+          "display_name": "产品",
+          "description": "动作参数：产品。",
+          "required": false,
+          "derived_from_object_type_rid": "ri.obj.96d2a230-a0f2-42a5-8b82-649da6aa3f6e"
+        },
+        {
+          "api_name": "severity",
+          "display_name": "严重度",
+          "description": "动作参数：严重度。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "defect_type",
+          "display_name": "缺陷类型",
+          "description": "动作参数：缺陷类型。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "reason",
+          "display_name": "原因",
+          "description": "动作参数：原因。",
+          "required": true,
+          "explicit_type": "DT_STRING"
+        },
+        {
+          "api_name": "required_role",
+          "display_name": "必需角色",
+          "description": "动作参数：必需角色。",
+          "required": true,
+          "derived_from_object_type_rid": "ri.obj.813f7555-3a3b-48bf-9704-79c4125dff02"
+        }
+      ],
+      "execution": {
+        "type": "ENGINE_WEBHOOK",
+        "is_batch": false,
+        "is_sync": true,
+        "webhook_config_json": "{\"tool\":\"quality.create.nonconformance\",\"audit\":true}"
+      },
+      "safety_level": "SAFETY_NON_IDEMPOTENT",
+      "side_effects": [
+        {
+          "category": "ACCESS_CONTROL",
+          "description": "要求 employee 通过 employee_has_role 具备 quality_inspector 角色。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建 nonconformance。"
+        },
+        {
+          "category": "DATA_MUTATION",
+          "description": "创建 quality_inspection_finds_nonconformance 和受影响对象关系。"
+        }
+      ]
+    }
+  }
+}
